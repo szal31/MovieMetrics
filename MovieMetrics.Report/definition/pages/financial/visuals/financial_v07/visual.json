@@ -2,17 +2,35 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "financial_v07",
   "position": {
-    "x": 210,
+    "x": 420,
     "y": 390,
     "z": 0,
-    "width": 260,
+    "width": 360,
     "height": 320
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Category": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movies_data"
+                    }
+                  },
+                  "Property": "Budget Category"
+                }
+              },
+              "queryRef": "movies_data.Budget Category",
+              "nativeQueryRef": "Budget Category"
+            }
+          ]
+        },
+        "Columns": {
           "projections": [
             {
               "field": {
@@ -30,7 +48,7 @@
             }
           ]
         },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -40,66 +58,109 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Total Movies"
+                  "Property": "Median ROI"
                 }
               },
-              "queryRef": "movies_data.Total Movies",
-              "nativeQueryRef": "Total Movies"
+              "queryRef": "movies_data.Median ROI",
+              "nativeQueryRef": "Median ROI"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "movies_data"
-                  }
-                },
-                "Property": "IMDb Category"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
-      "labels": [
+      "values": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "movies_data"
+                            }
+                          },
+                          "Property": "Median ROI"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F3F7FB'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#6FA3D6'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
-            },
-            "labelDisplayUnits": {
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "movies_data.Median ROI"
+          }
+        },
+        {
+          "properties": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "10D"
                 }
               }
             }
           }
         }
       ],
-      "dataPoint": [
+      "columnHeaders": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F6FB2'"
-                    }
-                  }
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -121,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Films by IMDb Category'"
+                  "Value": "'Median ROI: Budget by IMDb'"
                 }
               }
             },

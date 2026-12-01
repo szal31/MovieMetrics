@@ -18,12 +18,14 @@ DSC651 Data Visualization group project. MovieMetrics is a Power BI dashboard th
 
 1. **About Us**: what the dashboard is for and how to use it
 2. **Main Overview**: KPI cards, box office and median ROI by genre, trends by decade
-3. **Financial and Award Analysis**: loss rate and median ROI by budget level, budget against box office, and results by IMDb rating and award status (each chart shows one measure on one axis)
+3. **Financial and Award Analysis**: profit and loss share by budget level and award status (100% stacked charts), budget against box office (scatter), films by IMDb rating (donut), median ROI by budget and rating (matrix heatmap) and median earnings by award status (multi-row card)
 4. **Talent Analysis**: top 10 directors and lead actors by box office, and top 10 lead actors by median ROI (actors with 5+ films)
 5. **Film Details**: a table of every film
 6. **EDA (Chapter 3)**: the descriptive charts used in Chapter 3 (not part of the dashboard navigation)
 
 In Power BI Desktop, hold **Ctrl** and click the navigation buttons to move between pages.
+
+Slicers on the same field are synced across pages: for example, choosing **Low** in Budget Category on the Financial page also filters the Talent Analysis and Film Details pages.
 
 ## Opening the Power BI project version
 

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "talent_v06",
   "position": {
-    "x": 740,
-    "y": 395,
+    "x": 210,
+    "y": 70,
     "z": 0,
-    "width": 530,
-    "height": 315
+    "width": 520,
+    "height": 640
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -22,11 +22,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Actor 1"
+                  "Property": "Director"
                 }
               },
-              "queryRef": "movies_data.Actor 1",
-              "nativeQueryRef": "Actor 1"
+              "queryRef": "movies_data.Director",
+              "nativeQueryRef": "Director"
             }
           ]
         },
@@ -40,11 +40,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Top 10 Actor Median ROI"
+                  "Property": "Top 10 Director Box Office"
                 }
               },
-              "queryRef": "movies_data.Top 10 Actor Median ROI",
-              "nativeQueryRef": "Top 10 Actor Median ROI"
+              "queryRef": "movies_data.Top 10 Director Box Office",
+              "nativeQueryRef": "Top 10 Director Box Office"
             }
           ]
         }
@@ -59,7 +59,7 @@
                     "Entity": "movies_data"
                   }
                 },
-                "Property": "Top 10 Actor Median ROI"
+                "Property": "Top 10 Director Box Office"
               }
             },
             "direction": "Descending"
@@ -114,7 +114,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 Lead Actors by Median ROI (actors with 5+ films)'"
+                  "Value": "'Top 10 Directors by Total Box Office'"
                 }
               }
             },

@@ -2,14 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "details_v03",
   "position": {
-    "x": 210,
-    "y": 70,
+    "x": 10,
+    "y": 270,
     "z": 0,
-    "width": 1060,
-    "height": 640
+    "width": 190,
+    "height": 90
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "slicer",
     "query": {
       "queryState": {
         "Values": {
@@ -22,159 +22,30 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Movie"
+                  "Property": "Budget Category"
                 }
               },
-              "queryRef": "movies_data.Movie",
-              "nativeQueryRef": "Movie"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Genre"
-                }
-              },
-              "queryRef": "movies_data.Genre",
-              "nativeQueryRef": "Genre"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Release year"
-                }
-              },
-              "queryRef": "movies_data.Release year",
-              "nativeQueryRef": "Release year"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Director"
-                }
-              },
-              "queryRef": "movies_data.Director",
-              "nativeQueryRef": "Director"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Budget"
-                }
-              },
-              "queryRef": "movies_data.Budget",
-              "nativeQueryRef": "Budget"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Box Office"
-                }
-              },
-              "queryRef": "movies_data.Box Office",
-              "nativeQueryRef": "Box Office"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Earnings"
-                }
-              },
-              "queryRef": "movies_data.Earnings",
-              "nativeQueryRef": "Earnings"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "ROI"
-                }
-              },
-              "queryRef": "movies_data.ROI",
-              "nativeQueryRef": "ROI"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "IMDb score"
-                }
-              },
-              "queryRef": "movies_data.IMDb score",
-              "nativeQueryRef": "IMDb score"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Profit Status"
-                }
-              },
-              "queryRef": "movies_data.Profit Status",
-              "nativeQueryRef": "Profit Status"
+              "queryRef": "movies_data.Budget Category",
+              "nativeQueryRef": "Budget Category"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "movies_data"
-                  }
-                },
-                "Property": "Box Office"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -190,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Films'"
+                  "Value": "'Budget Category'"
                 }
               }
             },
@@ -223,6 +94,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "Budget Category",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

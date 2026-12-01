@@ -94,6 +94,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "Actor 1",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

@@ -79,6 +79,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "Budget Category",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

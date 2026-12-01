@@ -2,14 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "financial_v06",
   "position": {
-    "x": 740,
-    "y": 70,
+    "x": 210,
+    "y": 390,
     "z": 0,
-    "width": 530,
-    "height": 310
+    "width": 200,
+    "height": 320
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "donutChart",
     "query": {
       "queryState": {
         "Category": {
@@ -22,29 +22,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Movie"
+                  "Property": "IMDb Category"
                 }
               },
-              "queryRef": "movies_data.Movie",
-              "nativeQueryRef": "Movie"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "movies_data"
-                    }
-                  },
-                  "Property": "Total Budget"
-                }
-              },
-              "queryRef": "movies_data.Total Budget",
-              "nativeQueryRef": "Total Budget"
+              "queryRef": "movies_data.IMDb Category",
+              "nativeQueryRef": "IMDb Category"
             }
           ]
         },
@@ -58,17 +40,55 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Total Box Office"
+                  "Property": "Total Movies"
                 }
               },
-              "queryRef": "movies_data.Total Box Office",
-              "nativeQueryRef": "Total Box Office"
+              "queryRef": "movies_data.Total Movies",
+              "nativeQueryRef": "Total Movies"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "movies_data"
+                  }
+                },
+                "Property": "IMDb Category"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Category, percent of total'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -83,45 +103,114 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "movies_data"
+                          }
+                        },
+                        "Property": "IMDb Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'High'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
-        }
-      ],
-      "bubbles": [
+        },
         {
           "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "-8L"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7FA7CF'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "movies_data"
+                          }
+                        },
+                        "Property": "IMDb Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Medium'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
-        }
-      ],
-      "categoryAxis": [
+        },
         {
           "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C9DBEE'"
+                    }
+                  }
                 }
               }
             }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "movies_data"
+                          }
+                        },
+                        "Property": "IMDb Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Low'"
+                      }
+                    }
+                  }
                 }
               }
-            }
+            ]
           }
         }
       ]
@@ -140,7 +229,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Budget against Box Office (one dot per film, $M)'"
+                  "Value": "'Films by IMDb Category'"
                 }
               }
             },

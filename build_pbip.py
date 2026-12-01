@@ -130,19 +130,35 @@ def textbox(pos, runs):
 
 
 LABELS = {"labels": [{"properties": {"show": lit("true")}}]}
+# ROI can pass 1,000% under a filter; full digits read better than "3.0K%"
+PCT_LABELS = {"labels": [{"properties": {"show": lit("true"), "labelDisplayUnits": lit("1D")}}]}
 def colour(c): return {"dataPoint": [{"properties": {"fill": {"solid": {"color": lit(f"'{c}'")}}}}]}
 def header(text):
     return textbox((20, 10, 1240, 50), [(text, {"fontSize": "22pt", "fontWeight": "bold", "color": "#1B2A41"})])
 def slicer(pos, field, title, dropdown=False):
     obj = {"data": [{"properties": {"mode": lit("'Dropdown'")}}]} if dropdown else None
-    return visual("slicer", pos, title, {"Values": [col(field)]}, objects=obj)
+    v = visual("slicer", pos, title, {"Values": [col(field)]}, objects=obj)
+    # slicers on the same field share one sync group, so a choice on one page carries to the others
+    v["visual"]["syncGroup"] = {"groupName": field, "fieldChanges": True, "filterChanges": True}
+    return v
+LOSS, BREAK_EVEN = "#C2410C", "#A3AAB0"  # loss is a bad outcome, so it gets a warm warning colour
+def by_value(field, colours):
+    # one fill per category value, so a value keeps its colour on every chart
+    return {"dataPoint": [{"properties": {"fill": {"solid": {"color": lit(f"'{c}'")}}},
+                           "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": col(field),
+                                                                              "Right": {"Literal": {"Value": f"'{v}'"}}}}}]}}
+                          for v, c in colours.items()]}
+PROFIT_COLOURS = by_value("Profit Status", {"Profit": BLUE, "Loss": LOSS, "Break-even": BREAK_EVEN})
+def stacked_share(vtype, pos, title, cat):
+    return visual(vtype, pos, title, {"Category": [col(cat)], "Series": [col("Profit Status")], "Y": [mea("Total Movies")]},
+                  [(col(cat), "Ascending")], {**LABELS, **PROFIT_COLOURS})
 def card(pos, measure, title):
     # the title already names the number, so the label under it is switched off
     return visual("card", pos, title, {"Values": [mea(measure)]},
                   objects={"categoryLabels": [{"properties": {"show": lit("false")}}]})
 def column(pos, title, cat, measure, vtype="clusteredColumnChart"):
     # one measure, one axis: two-measure comparisons are two charts side by side
-    labels = {"labels": [{"properties": {"show": lit("true"), "labelDisplayUnits": lit("1D")}}]} if measure == "Total Movies" else LABELS
+    labels = PCT_LABELS if measure in ("Total Movies", "Median ROI (25+ films)", "Median ROI") else LABELS
     return visual(vtype, pos, title, {"Category": [col(cat)], "Y": [mea(measure)]},
                   [(col(cat), "Ascending")], {**labels, **colour(BLUE)})
 
@@ -178,7 +194,7 @@ pages = {
                [(mea("Total Box Office"), "Descending")], {**LABELS, **colour(BLUE)}),
         visual("clusteredBarChart", (740, 180, 530, 430), "Median ROI by Genre (genres with 25+ films)",
                {"Category": [col("Genre")], "Y": [mea("Median ROI (25+ films)")]},
-               [(mea("Median ROI (25+ films)"), "Descending")], {**LABELS, **colour(BLUE)}),
+               [(mea("Median ROI (25+ films)"), "Descending")], {**PCT_LABELS, **colour(BLUE)}),
         column((210, 620, 520, 270), "Median Budget by Decade", "Decade", "Median Budget"),
         column((740, 620, 530, 270), "Median ROI by Decade (decades with 25+ films)", "Decade", "Median ROI (25+ films)", "lineChart"),
     ]),
@@ -187,24 +203,39 @@ pages = {
         slicer((10, 70, 190, 90), "Genre", "Genre", dropdown=True),
         slicer((10, 170, 190, 160), "Budget Category", "Budget Category"),
         slicer((10, 340, 190, 160), "IMDb Category", "IMDb Category"),
-        column((210, 70, 255, 310), "Loss % by Budget Category", "Budget Category", "Loss %"),
-        column((475, 70, 255, 310), "Median ROI by Budget Category", "Budget Category", "Median ROI"),
-        visual("scatterChart", (740, 70, 530, 310), "Budget against Box Office (one dot per film, $M)",
+        stacked_share("hundredPercentStackedColumnChart", (210, 70, 330, 310), "Profit Status by Budget (% of films)", "Budget Category"),
+        visual("scatterChart", (550, 70, 720, 310), "Budget against Box Office (one dot per film, $M)",
                {"Category": [col("Movie")], "X": [mea("Total Budget")], "Y": [mea("Total Box Office")]},
                objects={**colour(BLUE),
-                        "bubbles": [{"properties": {"bubbleSize": lit("-8L")}}],  # smaller dots so the dense corner reads
                         "categoryAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}],
                         "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}]}),
-        column((210, 390, 260, 320), "Films by IMDb Category", "IMDb Category", "Total Movies"),
-        column((480, 390, 260, 320), "Median ROI by IMDb Category", "IMDb Category", "Median ROI"),
-        column((750, 390, 255, 320), "Median Earnings by Awards", "Award Status", "Median Earnings"),
-        column((1015, 390, 255, 320), "Loss % by Award Status", "Award Status", "Loss %"),
+        visual("donutChart", (210, 390, 200, 320), "Films by IMDb Category",
+               {"Category": [col("IMDb Category")], "Y": [mea("Total Movies")]}, [(col("IMDb Category"), "Ascending")],
+               {"labels": [{"properties": {"show": lit("true"), "labelStyle": lit("'Category, percent of total'")}}],
+                # ordered levels, so one hue from dark (High) to light (Low)
+                **by_value("IMDb Category", {"High": BLUE, "Medium": "#7FA7CF", "Low": "#C9DBEE"})}),
+        visual("pivotTable", (420, 390, 360, 320), "Median ROI: Budget by IMDb",
+               {"Rows": [col("Budget Category")], "Columns": [col("IMDb Category")], "Values": [mea("Median ROI")]},
+               objects={"values": [{"properties": {"backColor": {"solid": {"color": {"expr": {"FillRule": {
+                   "Input": mea("Median ROI"),
+                   "FillRule": {"linearGradient2": {"min": {"color": {"Literal": {"Value": "'#F3F7FB'"}}},
+                                                    "max": {"color": {"Literal": {"Value": "'#6FA3D6'"}}},
+                                                    "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'asZero'"}}}}}}}}}}},
+                   "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": f"{T}.Median ROI"}},
+                   {"properties": {"fontSize": lit("10D")}}],
+                        "columnHeaders": [{"properties": {"fontSize": lit("10D")}}],
+                        "rowHeaders": [{"properties": {"fontSize": lit("10D")}}]}),
+        stacked_share("hundredPercentStackedBarChart", (790, 390, 240, 320), "Profit Status by Awards (%)", "Award Status"),
+        visual("multiRowCard", (1040, 390, 230, 320), "Median Earnings by Awards",
+               {"Values": [col("Award Status"), mea("Median Earnings")]}),
     ]),
     "talent": ("Talent Analysis", [
         header("Talent Analysis"),
         slicer((10, 70, 190, 90), "Genre", "Genre", dropdown=True),
         slicer((10, 170, 190, 90), "Director", "Director", dropdown=True),
         slicer((10, 270, 190, 90), "Actor 1", "Lead Actor", dropdown=True),
+        slicer((10, 370, 190, 90), "Budget Category", "Budget Category", dropdown=True),
+        slicer((10, 470, 190, 90), "IMDb Category", "IMDb Category", dropdown=True),
         visual("clusteredBarChart", (210, 70, 520, 640), "Top 10 Directors by Total Box Office",
                {"Category": [col("Director")], "Y": [mea("Top 10 Director Box Office")]},
                [(mea("Top 10 Director Box Office"), "Descending")], {**LABELS, **colour(BLUE)}),
@@ -213,12 +244,14 @@ pages = {
                [(mea("Top 10 Actor Box Office"), "Descending")], {**LABELS, **colour(BLUE)}),
         visual("clusteredBarChart", (740, 395, 530, 315), "Top 10 Lead Actors by Median ROI (actors with 5+ films)",
                {"Category": [col("Actor 1")], "Y": [mea("Top 10 Actor Median ROI")]},
-               [(mea("Top 10 Actor Median ROI"), "Descending")], {**LABELS, **colour(BLUE)}),
+               [(mea("Top 10 Actor Median ROI"), "Descending")], {**PCT_LABELS, **colour(BLUE)}),
     ]),
     "details": ("Film Details", [
         header("Film Details"),
         slicer((10, 70, 190, 90), "Genre", "Genre", dropdown=True),
         slicer((10, 170, 190, 90), "Director", "Director", dropdown=True),
+        slicer((10, 270, 190, 90), "Budget Category", "Budget Category", dropdown=True),
+        slicer((10, 370, 190, 90), "IMDb Category", "IMDb Category", dropdown=True),
         visual("tableEx", (210, 70, 1060, 640), "Films",
                {"Values": [col(c) for c in ["Movie", "Genre", "Release year", "Director", "Budget",
                                             "Box Office", "Earnings", "ROI", "IMDb score", "Profit Status"]]},

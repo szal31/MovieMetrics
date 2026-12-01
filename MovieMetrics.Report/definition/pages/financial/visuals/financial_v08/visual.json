@@ -2,14 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "financial_v08",
   "position": {
-    "x": 480,
+    "x": 790,
     "y": 390,
     "z": 0,
-    "width": 260,
+    "width": 240,
     "height": 320
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "hundredPercentStackedBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -22,11 +22,29 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "IMDb Category"
+                  "Property": "Award Status"
                 }
               },
-              "queryRef": "movies_data.IMDb Category",
-              "nativeQueryRef": "IMDb Category"
+              "queryRef": "movies_data.Award Status",
+              "nativeQueryRef": "Award Status"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movies_data"
+                    }
+                  },
+                  "Property": "Profit Status"
+                }
+              },
+              "queryRef": "movies_data.Profit Status",
+              "nativeQueryRef": "Profit Status"
             }
           ]
         },
@@ -40,11 +58,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Median ROI"
+                  "Property": "Total Movies"
                 }
               },
-              "queryRef": "movies_data.Median ROI",
-              "nativeQueryRef": "Median ROI"
+              "queryRef": "movies_data.Total Movies",
+              "nativeQueryRef": "Total Movies"
             }
           ]
         }
@@ -59,7 +77,7 @@
                     "Entity": "movies_data"
                   }
                 },
-                "Property": "IMDb Category"
+                "Property": "Award Status"
               }
             },
             "direction": "Ascending"
@@ -96,6 +114,114 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "movies_data"
+                          }
+                        },
+                        "Property": "Profit Status"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Profit'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C2410C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "movies_data"
+                          }
+                        },
+                        "Property": "Profit Status"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Loss'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A3AAB0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "movies_data"
+                          }
+                        },
+                        "Property": "Profit Status"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Break-even'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ]
@@ -114,7 +240,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median ROI by IMDb Category'"
+                  "Value": "'Profit Status by Awards (%)'"
                 }
               }
             },

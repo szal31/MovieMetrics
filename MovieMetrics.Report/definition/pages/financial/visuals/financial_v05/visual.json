@@ -2,14 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "financial_v05",
   "position": {
-    "x": 475,
+    "x": 550,
     "y": 70,
     "z": 0,
-    "width": 255,
+    "width": 720,
     "height": 310
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
         "Category": {
@@ -22,11 +22,29 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Budget Category"
+                  "Property": "Movie"
                 }
               },
-              "queryRef": "movies_data.Budget Category",
-              "nativeQueryRef": "Budget Category"
+              "queryRef": "movies_data.Movie",
+              "nativeQueryRef": "Movie"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movies_data"
+                    }
+                  },
+                  "Property": "Total Budget"
+                }
+              },
+              "queryRef": "movies_data.Total Budget",
+              "nativeQueryRef": "Total Budget"
             }
           ]
         },
@@ -40,48 +58,17 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Median ROI"
+                  "Property": "Total Box Office"
                 }
               },
-              "queryRef": "movies_data.Median ROI",
-              "nativeQueryRef": "Median ROI"
+              "queryRef": "movies_data.Total Box Office",
+              "nativeQueryRef": "Total Box Office"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "movies_data"
-                  }
-                },
-                "Property": "Budget Category"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "dataPoint": [
         {
           "properties": {
@@ -93,6 +80,32 @@
                       "Value": "'#1F6FB2'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
                 }
               }
             }
@@ -114,7 +127,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median ROI by Budget Category'"
+                  "Value": "'Budget against Box Office (one dot per film, $M)'"
                 }
               }
             },

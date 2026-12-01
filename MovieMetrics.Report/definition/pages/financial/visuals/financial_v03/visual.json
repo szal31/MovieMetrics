@@ -79,6 +79,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "IMDb Category",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }
