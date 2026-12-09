@@ -4,5 +4,135 @@
   "displayName": "Talent Analysis",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "pageBinding": {
+    "name": "talent_drillthrough",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "drill_param_0",
+        "boundFilter": "drill_0",
+        "asAggregation": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "Budget Category"
+          }
+        }
+      },
+      {
+        "name": "drill_param_1",
+        "boundFilter": "drill_1",
+        "asAggregation": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "Profit Status"
+          }
+        }
+      },
+      {
+        "name": "drill_param_2",
+        "boundFilter": "drill_2",
+        "asAggregation": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "IMDb Category"
+          }
+        }
+      },
+      {
+        "name": "drill_param_3",
+        "boundFilter": "drill_3",
+        "asAggregation": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "Award Status"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "drill_0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "Budget Category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "Profit Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "IMDb Category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "drill_3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "movies_data"
+              }
+            },
+            "Property": "Award Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
 }

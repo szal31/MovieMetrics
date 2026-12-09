@@ -280,7 +280,7 @@ pages["eda"] = ("EDA (Chapter 3)", [
 ])
 PAGE_HEIGHT = {"overview": 900, "eda": 1180}
 
-def nav_button(pos, target, label, current):
+def nav_button(pos, target, label, current, link=None):
     # shortcut: buttons only navigate; in Power BI Desktop edit mode they need Ctrl+click
     v = visual("actionButton", pos, objects={
         "icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}}],
@@ -292,7 +292,7 @@ def nav_button(pos, target, label, current):
         "fill": [{"properties": {"show": lit("true")}},
                  {"properties": {"fillColor": {"solid": {"color": lit("'#1B2A41'" if current else f"'{BLUE}'")}},
                                  "transparency": lit("0D")}, "selector": {"id": "default"}}]})
-    v["visual"]["visualContainerObjects"] = {"visualLink": [{"properties": {
+    v["visual"]["visualContainerObjects"] = {"visualLink": [{"properties": link or {
         "show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": lit(f"'{target}'")}}]}
     return v
 
@@ -306,6 +306,25 @@ for pid in DASH:
         name = pages[target][0]
         short = {"about": "About Us", "overview": "Overview", "financial": "Financial", "talent": "Talent", "details": "Film Details"}
         visuals.append(nav_button((x0 + i * (w + gap), y, w, h), target, name if big else short[target], target == pid))
+
+# Drill-through: click a bar, slice or cell on Financial, then the button, and Talent opens filtered to that selection
+DRILL_FIELDS = ["Budget Category", "Profit Status", "IMDb Category", "Award Status"]
+pages["financial"][1].extend([
+    nav_button((10, 520, 190, 40), None, "See talent for selection", False,
+               {"show": lit("true"), "type": lit("'Drillthrough'"), "drillthroughSection": lit("'talent'")}),
+    textbox((10, 590, 190, 120), [("Click a bar, slice or matrix cell, then press the button above to see the directors and "
+                                   "actors for that selection. You can also right-click it and choose Drill through.",
+                                   {"fontSize": "9pt", "color": GREY})]),
+])
+pages["talent"][1].append(nav_button((10, 575, 190, 40), None, "Back to previous page", False,
+                                     {"show": lit("true"), "type": lit("'Back'")}))
+PAGE_EXTRA = {"talent": {
+    # each drill field needs a parameter bound to its filter, or the "Drill through" option never appears
+    "pageBinding": {"name": "talent_drillthrough", "type": "Drillthrough",
+                    "parameters": [{"name": f"drill_param_{i}", "boundFilter": f"drill_{i}", "asAggregation": False,
+                                    "fieldExpr": col(f)} for i, f in enumerate(DRILL_FIELDS)]},
+    "filterConfig": {"filters": [{"name": f"drill_{i}", "field": col(f), "type": "Categorical", "howCreated": "Drillthrough"}
+                                 for i, f in enumerate(DRILL_FIELDS)]}}}
 
 theme = {"name": "MovieMetrics", "dataColors": [BLUE, ORANGE, GREY, "#7FA7CF", "#F2B880", "#A3AAB0", "#2E8B8B", "#8C6BB1"],
          "background": "#FFFFFF", "foreground": "#1B2A41", "tableAccent": BLUE}
@@ -331,7 +350,7 @@ if __name__ == "__main__":
     for pid, (name, visuals) in pages.items():
         write(f"MovieMetrics.Report/definition/pages/{pid}/page.json",
               {"$schema": f"{SCHEMA}/page/1.0.0/schema.json", "name": pid, "displayName": name,
-               "displayOption": "FitToPage", "height": PAGE_HEIGHT.get(pid, 720), "width": 1280})
+               "displayOption": "FitToPage", "height": PAGE_HEIGHT.get(pid, 720), "width": 1280, **PAGE_EXTRA.get(pid, {})})
         for i, v in enumerate(visuals):
             vid = f"{pid}_v{i:02d}"
             write(f"MovieMetrics.Report/definition/pages/{pid}/visuals/{vid}/visual.json",

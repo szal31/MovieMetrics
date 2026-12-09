@@ -27,6 +27,8 @@ In Power BI Desktop, hold **Ctrl** and click the navigation buttons to move betw
 
 Slicers on the same field are synced across pages: for example, choosing **Low** in Budget Category on the Financial page also filters the Talent Analysis and Film Details pages.
 
+Drill-through: on the Financial page, click a bar, slice or matrix cell (for example the **Low** column, or just its orange Loss part), then press **See talent for selection** (or right-click → Drill through). The Talent page opens filtered to that selection; **Back to previous page** returns.
+
 ## Opening the Power BI project version
 
 The `.pbip` version loads the CSV from `C:\DSC651\MovieMetrics\movies_data.csv`. To refresh it on another computer, open **Transform data**, select the `movies_data` query and change the file path in the `Source` step to where you saved the CSV. The `.pbix` file does not need this.
