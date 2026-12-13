@@ -149,9 +149,9 @@ def by_value(field, colours):
                                                                               "Right": {"Literal": {"Value": f"'{v}'"}}}}}]}}
                           for v, c in colours.items()]}
 PROFIT_COLOURS = by_value("Profit Status", {"Profit": BLUE, "Loss": LOSS, "Break-even": BREAK_EVEN})
-def stacked_share(vtype, pos, title, cat):
+def stacked_share(vtype, pos, title, cat, extra=None):
     return visual(vtype, pos, title, {"Category": [col(cat)], "Series": [col("Profit Status")], "Y": [mea("Total Movies")]},
-                  [(col(cat), "Ascending")], {**LABELS, **PROFIT_COLOURS})
+                  [(col(cat), "Ascending")], {**LABELS, **PROFIT_COLOURS, **(extra or {})})
 def card(pos, measure, title):
     # the title already names the number, so the label under it is switched off
     return visual("card", pos, title, {"Values": [mea(measure)]},
@@ -189,12 +189,20 @@ pages = {
         card((636, 70, 205, 100), "Total Earnings", "Total Earnings"),
         card((849, 70, 205, 100), "Median ROI", "Median ROI"),
         card((1062, 70, 208, 100), "Loss %", "Loss %"),
-        visual("clusteredBarChart", (210, 180, 520, 430), "Total Box Office by Genre",
+        visual("clusteredBarChart", (210, 180, 350, 430), "Total Box Office by Genre",
                {"Category": [col("Genre")], "Y": [mea("Total Box Office")]},
-               [(mea("Total Box Office"), "Descending")], {**LABELS, **colour(BLUE)}),
-        visual("clusteredBarChart", (740, 180, 530, 430), "Median ROI by Genre (genres with 25+ films)",
+               [(mea("Total Box Office"), "Descending")],
+               # fixed to billions: at this width Power BI's auto units jump to trillions ("$0.17T")
+               {"labels": [{"properties": {"show": lit("true"), "labelDisplayUnits": lit("1000000000D")}}],
+                "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000000D")}}], **colour(BLUE)}),
+        visual("clusteredBarChart", (570, 180, 350, 430), "Median ROI by Genre (25+ films)",
                {"Category": [col("Genre")], "Y": [mea("Median ROI (25+ films)")]},
                [(mea("Median ROI (25+ films)"), "Descending")], {**PCT_LABELS, **colour(BLUE)}),
+        # loss is the one measure drawn in the warning colour, as in the profit status charts
+        visual("clusteredBarChart", (930, 180, 340, 430), "Loss % by Genre",
+               {"Category": [col("Genre")], "Y": [mea("Loss %")]},
+               [(mea("Loss %"), "Descending")],
+               {"labels": [{"properties": {"show": lit("true"), "labelPrecision": lit("2L")}}], **colour(LOSS)}),
         column((210, 620, 520, 270), "Median Budget by Decade", "Decade", "Median Budget"),
         column((740, 620, 530, 270), "Median ROI by Decade (decades with 25+ films)", "Decade", "Median ROI (25+ films)", "lineChart"),
     ]),
@@ -207,6 +215,7 @@ pages = {
         visual("scatterChart", (550, 70, 720, 310), "Budget against Box Office (one dot per film, $M)",
                {"Category": [col("Movie")], "X": [mea("Total Budget")], "Y": [mea("Total Box Office")]},
                objects={**colour(BLUE),
+                        "bubbles": [{"properties": {"bubbleSize": lit("-6L")}}],  # smaller dots so the dense corner reads
                         "categoryAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}],
                         "valueAxis": [{"properties": {"labelDisplayUnits": lit("1000000D")}}]}),
         visual("donutChart", (210, 390, 200, 320), "Films by IMDb Category",
@@ -225,7 +234,8 @@ pages = {
                    {"properties": {"fontSize": lit("10D")}}],
                         "columnHeaders": [{"properties": {"fontSize": lit("10D")}}],
                         "rowHeaders": [{"properties": {"fontSize": lit("10D")}}]}),
-        stacked_share("hundredPercentStackedBarChart", (790, 390, 240, 320), "Profit Status by Awards (%)", "Award Status"),
+        stacked_share("hundredPercentStackedBarChart", (790, 390, 240, 320), "Profit Status by Awards (%)", "Award Status",
+                  {"categoryAxis": [{"properties": {"maxMarginFactor": lit("40L")}}]}),  # room for "Award winner"
         visual("multiRowCard", (1040, 390, 230, 320), "Median Earnings by Awards",
                {"Values": [col("Award Status"), mea("Median Earnings")]}),
     ]),

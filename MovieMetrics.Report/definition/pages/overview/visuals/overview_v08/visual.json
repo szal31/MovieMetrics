@@ -5,7 +5,7 @@
     "x": 210,
     "y": 180,
     "z": 0,
-    "width": 520,
+    "width": 350,
     "height": 430
   },
   "visual": {
@@ -76,6 +76,26 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000D"
                 }
               }
             }

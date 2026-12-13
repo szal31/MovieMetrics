@@ -2,14 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "overview_v11",
   "position": {
-    "x": 740,
+    "x": 210,
     "y": 620,
     "z": 0,
-    "width": 530,
+    "width": 520,
     "height": 270
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -40,11 +40,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Median ROI (25+ films)"
+                  "Property": "Median Budget"
                 }
               },
-              "queryRef": "movies_data.Median ROI (25+ films)",
-              "nativeQueryRef": "Median ROI (25+ films)"
+              "queryRef": "movies_data.Median Budget",
+              "nativeQueryRef": "Median Budget"
             }
           ]
         }
@@ -76,13 +76,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -121,7 +114,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median ROI by Decade (decades with 25+ films)'"
+                  "Value": "'Median Budget by Decade'"
                 }
               }
             },

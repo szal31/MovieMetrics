@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "overview_v09",
   "position": {
-    "x": 740,
+    "x": 570,
     "y": 180,
     "z": 0,
-    "width": 530,
+    "width": 350,
     "height": 430
   },
   "visual": {
@@ -121,7 +121,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median ROI by Genre (genres with 25+ films)'"
+                  "Value": "'Median ROI by Genre (25+ films)'"
                 }
               }
             },

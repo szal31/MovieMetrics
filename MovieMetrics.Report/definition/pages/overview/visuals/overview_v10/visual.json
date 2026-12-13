@@ -2,14 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "overview_v10",
   "position": {
-    "x": 210,
-    "y": 620,
+    "x": 930,
+    "y": 180,
     "z": 0,
-    "width": 520,
-    "height": 270
+    "width": 340,
+    "height": 430
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -22,11 +22,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Decade"
+                  "Property": "Genre"
                 }
               },
-              "queryRef": "movies_data.Decade",
-              "nativeQueryRef": "Decade"
+              "queryRef": "movies_data.Genre",
+              "nativeQueryRef": "Genre"
             }
           ]
         },
@@ -40,11 +40,11 @@
                       "Entity": "movies_data"
                     }
                   },
-                  "Property": "Median Budget"
+                  "Property": "Loss %"
                 }
               },
-              "queryRef": "movies_data.Median Budget",
-              "nativeQueryRef": "Median Budget"
+              "queryRef": "movies_data.Loss %",
+              "nativeQueryRef": "Loss %"
             }
           ]
         }
@@ -53,16 +53,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
                     "Entity": "movies_data"
                   }
                 },
-                "Property": "Decade"
+                "Property": "Loss %"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
@@ -78,6 +78,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
             }
           }
         }
@@ -90,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F6FB2'"
+                      "Value": "'#C2410C'"
                     }
                   }
                 }
@@ -114,7 +121,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median Budget by Decade'"
+                  "Value": "'Loss % by Genre'"
                 }
               }
             },

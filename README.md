@@ -9,6 +9,8 @@ DSC651 Data Visualization group project. MovieMetrics is a Power BI dashboard th
 | `MovieMetrics.pbix` | The Power BI report. Open it in Power BI Desktop; the cleaned data is already inside, so no refresh is needed. |
 | `Chapter 3 Methodology (MovieMetrics) - FULL.docx` | Chapter 3 of the report (methodology, data preparation, EDA, features). |
 | `Chapter 4 Dashboard Design and Implementation (MovieMetrics).docx` | Chapter 4 of the report (chart choices, how each chart uses the data, layout, interface, colour, hardware and software). |
+| `Chapter 5 Data Analysis and Storytelling (MovieMetrics).docx` | Chapter 5 of the report (findings for the five research questions, conclusion and recommendations). |
+| `References (MovieMetrics).docx` | Reference list for the whole report (APA 7). |
 | `movies_data.csv` | The raw dataset (3,974 rows, 16 columns). |
 | `figures/` | The Chapter 3 figures exported from the report. |
 | `MovieMetrics.pbip`, `MovieMetrics.Report/`, `MovieMetrics.SemanticModel/` | The same report as a Power BI project (text files, easier to compare between versions). |
@@ -17,7 +19,7 @@ DSC651 Data Visualization group project. MovieMetrics is a Power BI dashboard th
 ## Report pages
 
 1. **About Us**: what the dashboard is for and how to use it
-2. **Main Overview**: KPI cards, box office and median ROI by genre, trends by decade
+2. **Main Overview**: KPI cards, box office, median ROI and loss rate by genre, trends by decade
 3. **Financial and Award Analysis**: profit and loss share by budget level and award status (100% stacked charts), budget against box office (scatter), films by IMDb rating (donut), median ROI by budget and rating (matrix heatmap) and median earnings by award status (multi-row card)
 4. **Talent Analysis**: top 10 directors and lead actors by box office, and top 10 lead actors by median ROI (actors with 5+ films)
 5. **Film Details**: a table of every film
